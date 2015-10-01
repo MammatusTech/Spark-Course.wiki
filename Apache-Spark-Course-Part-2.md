@@ -737,7 +737,7 @@ Now we are ready to do all the operations offered by *Spark SQL*, lets first cou
 
 And finally let's query the data using SQL:
 
-## Query the TodoItems using Spark SQL:
+## Show and select the TodoItems in a DataFrame using Spark SQL:
 ```java
         DataFrame result = sqlContext.sql("SELECT * from todo");
 
@@ -747,15 +747,6 @@ And finally let's query the data using SQL:
         System.out.println("Select the id column and show its contents:\n");
         result.select("id").show();
 ```
-
-```
-Note to Fadi:
-
-Pull out the individual pieces of the row
-
-printf("Name %s Due Date % Description %s", row.???, row.???, row.???);
-```
-
 
 To get the code and for instructions on how to run it, go to the `Run it` section at the end. Here is the full code listing for this example.
 
