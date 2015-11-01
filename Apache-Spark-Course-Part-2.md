@@ -2,11 +2,11 @@
 #### Using Spark SQL from Python and Java
 ***By Fadi Maalouli and Rick Hightower***
 
-***Spark***, a very powerful tool for real-time analytics, is very popular. In the first part of this series we introduced ***Spark***. We covered Spark's history, and explained RDDs (which are used to partition data in the Spark cluster). We also covered the *Apache Spark Ecosystem*.
+***Spark***, a very powerful tool for real-time analytics, is very popular. In the [first part of this series on Spark](https://github.com/MammatusTech/Spark-Course/wiki/BigData-Analytics-with-Apache-Spark-Course--Part-1) we introduced ***Spark***. We covered Spark's history, and explained RDDs (which are used to partition data in the Spark cluster). We also covered the *Apache Spark Ecosystem*.
 
 Part 2 introduces an important part of the Spark Ecosystem, namely, *Spark SQL and DataFrames*. This tutorial will show how to use *Spark and Spark SQL with Cassandra*. In case you have missed part 1 of this series, check it out [Introduction to Apache Spark Part 1, real-time analytics] (http://www.mammatustech.com/introduction-to-apache-spark).
 
-*Apache Spark* is the natural successor to Hadoop and continues the BigData trend. Spark provides an easy to use API to perform large distributed jobs for data analytics. It is faster than other forms of analytics since much can be done in-memory. *Apache Spark* puts the power of BigData into the hands of mere mortal developers to provide real-time data analytics. *Spark SQL* is an example of an easy-to-use but power API provided by *Apache Spark*.
+*Apache Spark* is the natural successor to [Hadoop](https://hadoop.apache.org/) and continues the BigData trend. Spark provides an easy to use API to perform large distributed jobs for data analytics. It is faster than other forms of analytics since much can be done in-memory. *Apache Spark* puts the power of BigData into the hands of mere mortal developers to provide real-time data analytics. *Spark SQL* is an example of an easy-to-use but power API provided by *Apache Spark*.
 
 ![](http://1.bp.blogspot.com/-BklNJ2CjC3s/VejWK5i2WHI/AAAAAAAAAVU/ih103fAbUGY/s640/Screen%2BShot%2B2015-09-03%2Bat%2B4.21.21%2BPM.png)
 [Display ] (http://1.bp.blogspot.com/-BklNJ2CjC3s/VejWK5i2WHI/AAAAAAAAAVU/ih103fAbUGY/s640/Screen%2BShot%2B2015-09-03%2Bat%2B4.21.21%2BPM.png) - [Edit] (https://docs.google.com/document/d/1rg5yaH1OHaEbJZxFAiAW7GXXek8F6KJ51pzr7U7ec1Y/edit?usp=sharing)
@@ -312,7 +312,7 @@ schema = StructType(fields)
 # Apply the schema to the RDD.
 schemaPeople = sqlContext.createDataFrame(people, schema)
 
-# In order to query dat you need
+# In order to query data you need
 # to register the DataFrame as a table.
 schemaPeople.registerTempTable("people")
 
@@ -372,7 +372,7 @@ schemaPeople.registerTempTable("people")
 adults = sqlContext.sql("SELECT name FROM people \
        WHERE age >= 21 AND age <= 50")
 
-//loop through names and ages
+# loop through names and ages
 adults = adults.map(lambda p: "Name: " + p.name)
 for Adult in adults.collect():
   print Adult
@@ -441,7 +441,8 @@ Now we are ready to create the schema, meaning create a *keyspace* and a *table*
 ```java
  private void createSchema(JavaSparkContext sc) {
 
-        CassandraConnector connector = CassandraConnector.apply(sc.getConf());
+        CassandraConnector connector = 
+                   CassandraConnector.apply(sc.getConf());
         try (Session session = connector.openSession()) {
 
             session.execute(deletekeyspace);
@@ -458,22 +459,22 @@ Now we are ready to create the schema, meaning create a *keyspace* and a *table*
 
 ####The Cassandra CQL commands used
 ```java
-/* delete keyspace todolist if exists */
+/* Delete keyspace todolist if exists. */
 String deletekeyspace = "DROP KEYSPACE IF EXISTS todolist";
 
-//Create keyspace todolist
+/* Create keyspace todolist. */
 String keyspace = "CREATE KEYSPACE IF NOT EXISTS todolist" +
   " WITH replication = {'class': 'SimpleStrategy'," +
   " 'replication_factor':1}";
 
-//create table todolisttable
+/* Create table todolisttable. */
 String table = "CREATE TABLE todolist.todolisttable(" +
             + " id text PRIMARY KEY, "
             + " description text, "
             + " category text, "
             + " date timestamp )";
 
-//create table temp
+/* Create table temp. */
 String tableRDD = "CREATE TABLE todolist.temp(id text PRIMARY KEY, "
             + "description text, "
             + "category text )";
@@ -549,7 +550,8 @@ And to query the data from Cassandra's `todolisttable`:
 ```java
   private void queryData(JavaSparkContext sc) {
 
-        CassandraConnector connector = CassandraConnector.apply(sc.getConf());
+        CassandraConnector connector = 
+                   CassandraConnector.apply(sc.getConf());
         try (Session session = connector.openSession()) {
 
             ResultSet results = session.execute(query);
@@ -649,6 +651,8 @@ Helpful information about *Spark SQL*:
 
 Recall that `RDD` provides the parallelism. An RDD is a is a *Resilient distributed data*. An *RDD* is a main component of ***Spark***. A RDD (Resilient distributed data) is a representation of data. A RDD is data that can be partitioned on a cluster (sharded data if you will). The partitioning enables the execution of tasks in parallel. The more partitions you have, the more parallelism you can do.
 
+[Parquet](http://spark.apache.org/docs/latest/sql-programming-guide.html#parquet-files) is a columnar format. Parquets are supported by other data processing systems like Hive. [Apache Parquet](http://parquet.apache.org/) is part of the Hadoop ecosystem. Parquets are designed to be cross-language, cross data processing framework, columnar data format. *Spark SQL* can read and write Parquet files. These Parquet preserves the schema of the data.
+
 Now let's demonstrate how to use *Spark SQL* in java using a todo item example.
 
 First we need to import `spark-sql` dependcy in our gradle file:
@@ -662,7 +666,7 @@ dependencies {
 }
 ```
 
-Create the Spark's configuration to connect with Cassandra:
+Next, create the Spark's configuration to connect with Cassandra:
 
 #### Spark configuration for Cassandra
 ```java
@@ -1315,10 +1319,11 @@ We showed that ***Spark*** is a very powerful tool for real-time analytics. We i
 
 We also demonstrated how to use *Spark and Spark SQL with Cassandra*.
 
-*Apache Spark* has proven to be a natural successor to Hadoop and continues the BigData trend. Spark provides an easy to use API to perform large distributed jobs for data analytics. *Apache Spark* puts the power of BigData into the hands of mere mortal developers to provide real-time data analytics. *Spark SQL* is an example of an easy-to-use but power API provided by *Apache Spark*.
+*Apache Spark* has proven to be a natural successor to Hadoop and continues the BigData trend. It works well in the Hadoop world and can be a fast on-ramp to BigData data analsyis. *Spark* provides an easy to use API to perform large distributed jobs for data analytics. *Apache Spark* puts the power of BigData into the hands of mere mortal developers to provide real-time data analytics. *Spark SQL* is an example of an easy-to-use but power API provided by *Apache Spark*.
 
 ##Reference
 
 - [Spark Docs](http://spark.apache.org/docs/)
 - [Spark Github](https://github.com/apache/spark)
 - [About Spark](https://databricks.com/spark/about)
+- [Mammatus Tech](http://www.mammatustech.com/)
