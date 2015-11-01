@@ -6,7 +6,7 @@
 
 Part 2 introduces an important part of the Spark Ecosystem, namely, *Spark SQL and DataFrames*. This tutorial will show how to use *Spark and Spark SQL with Cassandra*. In case you have missed part 1 of this series, check it out [Introduction to Apache Spark Part 1, real-time analytics] (http://www.mammatustech.com/introduction-to-apache-spark).
 
-*Apache Spark* is the natural successor to [Hadoop](https://hadoop.apache.org/) and continues the BigData trend. Spark provides an easy to use API to perform large distributed jobs for data analytics. It is faster than other forms of analytics since much can be done in-memory. *Apache Spark* puts the power of BigData into the hands of mere mortal developers to provide real-time data analytics. *Spark SQL* is an example of an easy-to-use but power API provided by *Apache Spark*.
+*Apache Spark* is the natural successor and complement to [Hadoop](https://hadoop.apache.org/) and continues the BigData trend. Spark provides an easy to use API to perform large distributed jobs for data analytics. It is faster than other forms of analytics since much can be done in-memory. *Apache Spark* puts the power of BigData into the hands of mere mortal developers to provide real-time data analytics. *Spark SQL* is an example of an easy-to-use but power API provided by *Apache Spark*.
 
 ![](http://1.bp.blogspot.com/-BklNJ2CjC3s/VejWK5i2WHI/AAAAAAAAAVU/ih103fAbUGY/s640/Screen%2BShot%2B2015-09-03%2Bat%2B4.21.21%2BPM.png)
 [Display ] (http://1.bp.blogspot.com/-BklNJ2CjC3s/VejWK5i2WHI/AAAAAAAAAVU/ih103fAbUGY/s640/Screen%2BShot%2B2015-09-03%2Bat%2B4.21.21%2BPM.png) - [Edit] (https://docs.google.com/document/d/1rg5yaH1OHaEbJZxFAiAW7GXXek8F6KJ51pzr7U7ec1Y/edit?usp=sharing)
