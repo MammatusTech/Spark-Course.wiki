@@ -1327,3 +1327,4 @@ We also demonstrated how to use *Spark and Spark SQL with Cassandra*.
 - [Spark Github](https://github.com/apache/spark)
 - [About Spark](https://databricks.com/spark/about)
 - [Mammatus Tech](http://www.mammatustech.com/)
+- [Mammatus Apache Spark Course](http://www.mammatustech.com/apache-spark-course-quick-start-real-time-data-analytics)
