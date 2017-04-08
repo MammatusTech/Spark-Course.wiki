@@ -1,7 +1,7 @@
 In this part of Spark's course (part 3), we will introduce two important components of Spark's Ecosystem: Spark Streaming and MLlib.
 
 ![](http://2.bp.blogspot.com/-xt3Lo6CM6lY/VfdUDrBECwI/AAAAAAAAAVw/XcsvC9VeYOo/s1600/Screen%2BShot%2B2015-09-14%2Bat%2B4.10.45%2BPM.png)
-[Display ] (http://2.bp.blogspot.com/-xt3Lo6CM6lY/VfdUDrBECwI/AAAAAAAAAVw/XcsvC9VeYOo/s1600/Screen%2BShot%2B2015-09-14%2Bat%2B4.10.45%2BPM.png) - [Edit] (https://docs.google.com/document/d/1rg5yaH1OHaEbJZxFAiAW7GXXek8F6KJ51pzr7U7ec1Y/edit?usp=sharing)
+[Display](http://2.bp.blogspot.com/-xt3Lo6CM6lY/VfdUDrBECwI/AAAAAAAAAVw/XcsvC9VeYOo/s1600/Screen%2BShot%2B2015-09-14%2Bat%2B4.10.45%2BPM.png) - [Edit](https://docs.google.com/document/d/1rg5yaH1OHaEbJZxFAiAW7GXXek8F6KJ51pzr7U7ec1Y/edit?usp=sharing)
 
 
 ##Spark Streaming
@@ -11,8 +11,7 @@ Spark Streaming is a real-time processing tool, that has a high level API, is fa
 On a high level Spark Streaming works by running receivers that receive data from for example S3, Cassandra, Kafka etc... and it divides these data into blocks, then pushes these blocks into Spark, then Spark will work with these blocks of data as RDDs, from here you get your results. The following diagram will demonstrate the process:
 
 ![](http://2.bp.blogspot.com/-272D_uf2QYA/Vdvq0ETI9VI/AAAAAAAAARE/CBrK-R7CKso/s640/Screen%2BShot%2B2015-08-24%2Bat%2B9.09.50%2BPM.png)
-
-[Display] (http://2.bp.blogspot.com/-272D_uf2QYA/Vdvq0ETI9VI/AAAAAAAAARE/CBrK-R7CKso/s640/Screen%2BShot%2B2015-08-24%2Bat%2B9.09.50%2BPM.png) - [Edit] (https://docs.google.com/document/d/1yrQrP9wkIHUaGRJEQ9TByWlShptCs_wAnWu9WWDoDPE/edit?usp=sharing)
+[Display](http://2.bp.blogspot.com/-272D_uf2QYA/Vdvq0ETI9VI/AAAAAAAAARE/CBrK-R7CKso/s640/Screen%2BShot%2B2015-08-24%2Bat%2B9.09.50%2BPM.png) - [Edit](https://docs.google.com/document/d/1yrQrP9wkIHUaGRJEQ9TByWlShptCs_wAnWu9WWDoDPE/edit?usp=sharing)
 
 __Why is Spark Streaming being adopted widely?__
 
@@ -28,9 +27,9 @@ They are interested in using Spark Streaming for collecting data about trending 
 
 __Pearson__
 
-Pearson is the world's largest education company, they help people all over the world to aim higher and improve their lives through education [4]. 
+Pearson is the world's largest education company, they help people all over the world to aim higher and improve their lives through education [4].
 
-They are using Spark Streaming to monitor each student's progress and what ways are more effective for them to learn faster [3]. 
+They are using Spark Streaming to monitor each student's progress and what ways are more effective for them to learn faster [3].
 
 ##Demonstrating how to use Spark Streaming with Kafka in Java
 
@@ -44,7 +43,7 @@ In order to incorporate Spark Streaming into your application that uses Kafka, y
 
 ####Import Spark Streaming Kafka into your project
 
-```bash
+```xml
 <dependency>
     <groupId>org.apache.spark</groupId>
     <artifactId>spark-streaming-kafka_2.10</artifactId>
@@ -82,7 +81,7 @@ SparkConf conf = new SparkConf().setAppName(appName).setMaster(master);
 JavaStreamingContext ssc = new JavaStreamingContext(conf, Duration(1000));
 ```
 
-String `master` is a special “local[*]” string to run in local mode. 
+String `master` is a special “local[*]” string to run in local mode.
 
 `Duration(1000)` is a batch interval this has to be set based on your performance needs. for more details on this check out this doc on [Performance Tuning. ] (http://spark.apache.org/docs/latest/streaming-programming-guide.html#setting-the-right-batch-interval)
 
@@ -99,12 +98,12 @@ JavaStreamingContext ssc = new JavaStreamingContext(sc, Durations.seconds(1));
 
 Then create an input DStrream:
 
-####Create an input DStream
+#### Create an input DStream
 
 ```java
 import org.apache.spark.streaming.kafka.*;
 
- JavaPairReceiverInputDStream<String, String> kafkaStream = 
+ JavaPairReceiverInputDStream<String, String> kafkaStream =
      KafkaUtils.createStream(streamingContext,
      [ZK quorum], [consumer group id], [per-topic number of Kafka partitions to consume]);
 ```
@@ -114,9 +113,9 @@ DStream represents a chain of RDDs each RDD contains data from a certain time in
 ![](http://2.bp.blogspot.com/-vmc04TRGfOA/Vdvq0d-kArI/AAAAAAAAARQ/nfQ1dM1NHgI/s640/Screen%2BShot%2B2015-08-24%2Bat%2B9.10.11%2BPM.png)
 [Display] (http://2.bp.blogspot.com/-vmc04TRGfOA/Vdvq0d-kArI/AAAAAAAAARQ/nfQ1dM1NHgI/s640/Screen%2BShot%2B2015-08-24%2Bat%2B9.10.11%2BPM.png) - [Edit] (https://docs.google.com/document/d/1yrQrP9wkIHUaGRJEQ9TByWlShptCs_wAnWu9WWDoDPE/edit?usp=sharing)
 
-3 . Finally for deploying your application, if you are using Scala or Java simply package spark-streaming-kafka_2.10 and its dependencies into the application JAR. Then use spark-submit to launch your application. For more details on deploying your spark streaming application visit this link [deploying information ] (http://spark.apache.org/docs/latest/streaming-programming-guide.html#deploying-applications) 
+3 . Finally for deploying your application, if you are using Scala or Java simply package spark-streaming-kafka_2.10 and its dependencies into the application JAR. Then use spark-submit to launch your application. For more details on deploying your spark streaming application visit this link [deploying information ] (http://spark.apache.org/docs/latest/streaming-programming-guide.html#deploying-applications)
 
-####To Spark submit your application
+#### To Spark submit your application
 
 ```java
 ./bin/spark-submit --packages org.apache.spark:spark-streaming-kafka_2.10:1.4.1 ...
@@ -124,13 +123,13 @@ DStream represents a chain of RDDs each RDD contains data from a certain time in
 
 The following is a simple example to demonstrate how to use Spark Streaming.
 
-##Simple example on Spark Streaming
+## Simple example on Spark Streaming
 
 This example is from Spark's documentations [1]. Say we have a data server listening on a TCP socket and we want to count the words received by that server:
 
 As mentioned previously first we need to create a JavaStreamingContext:
 
-####Create JavaStreamingContext
+#### Create JavaStreamingContext
 
 ```java
 import org.apache.spark.*;
@@ -155,7 +154,7 @@ JavaReceiverInputDStream<String> lines = jssc.socketTextStream("localhost", 9999
 
 Note DStream `lines` will receive the data from the data server. Each block of data received is a line of words, remember we want to count the words so we need to transform the lines into words by looking for the spaces between the words and split them:
 
-####Transform the lines DStream into a words DStream 
+#### Transform the lines DStream into a words DStream
 
 ```java
 // Split each line into words
@@ -171,7 +170,7 @@ JavaDStream<String> words = lines.flatMap(
 
 Then we need to count the words received:
 
-####Counting the words
+#### Counting the words
 
 ```java
 // Count each word in each batch
@@ -194,7 +193,7 @@ wordCounts.print();
 
 To start the processing after all transformations are set up:
 
-####Start the processing
+#### Start the processing
 
 ```java
 jssc.start();              // Start the computation
@@ -202,18 +201,18 @@ jssc.awaitTermination();   // Wait for the computation to terminate
 ```
 
 
-##MLlib
+## MLlib
 
 MLlib is a part of Spark's ecosystem. MLlib is a machine learning framework its main goal is to make building a machine learning application easy, and scalable by learning from big data sets. MLlib consists of the following learning algorithms:
 
 - Classification
-- Dimensionality Reduction 
-- Clustering 
+- Dimensionality Reduction
+- Clustering
 - Regression
 - Collaborative Filtering
 - Recommendation
-- Statistics 
-- and many more... 
+- Statistics
+- and many more...
 
 For a full list of algorithms with their descriptions visit the following [MLlib guide. ] (http://spark.apache.org/docs/latest/mllib-guide.html)
 
@@ -230,7 +229,7 @@ The best way to explain ML Workflows is to go over a simple example. Lets say we
 There are two main components for a ML workflow; __Training__, and __Testing__:
 
 ![](http://1.bp.blogspot.com/-WAHsk3st57M/Vd663BZjJyI/AAAAAAAAASg/iWm8w5fegBQ/s640/Screen%2BShot%2B2015-08-27%2Bat%2B12.22.49%2BAM.png)
-[Display] (http://1.bp.blogspot.com/-WAHsk3st57M/Vd663BZjJyI/AAAAAAAAASg/iWm8w5fegBQ/s640/Screen%2BShot%2B2015-08-27%2Bat%2B12.22.49%2BAM.png) - [Edit] (https://docs.google.com/document/d/1yrQrP9wkIHUaGRJEQ9TByWlShptCs_wAnWu9WWDoDPE/edit?usp=sharing)
+[Display](http://1.bp.blogspot.com/-WAHsk3st57M/Vd663BZjJyI/AAAAAAAAASg/iWm8w5fegBQ/s640/Screen%2BShot%2B2015-08-27%2Bat%2B12.22.49%2BAM.png) - [Edit](https://docs.google.com/document/d/1yrQrP9wkIHUaGRJEQ9TByWlShptCs_wAnWu9WWDoDPE/edit?usp=sharing)
 
 
 __Training__ will consist of RDDs that have the features which are texts in this case and has the predictions next to the features this information will be available for each row or instance.
@@ -240,7 +239,7 @@ __Testing__ will have only the features present in the RDD, then will use the mo
 __Training__ will have several components of its own; Load data, pull features, train model, and evaluate. Here is a diagram for demonstration:
 
 ![](http://4.bp.blogspot.com/-CLKB7sHit3o/Vd7DTuk9G3I/AAAAAAAAAS4/XRTrx-elY-Q/s640/Screen%2BShot%2B2015-08-27%2Bat%2B12.58.43%2BAM.png)
-[Display] (http://4.bp.blogspot.com/-CLKB7sHit3o/Vd7DTuk9G3I/AAAAAAAAAS4/XRTrx-elY-Q/s640/Screen%2BShot%2B2015-08-27%2Bat%2B12.58.43%2BAM.png) - [Edit] (https://docs.google.com/document/d/1yrQrP9wkIHUaGRJEQ9TByWlShptCs_wAnWu9WWDoDPE/edit?usp=sharing)
+[Display](http://4.bp.blogspot.com/-CLKB7sHit3o/Vd7DTuk9G3I/AAAAAAAAAS4/XRTrx-elY-Q/s640/Screen%2BShot%2B2015-08-27%2Bat%2B12.58.43%2BAM.png) - [Edit](https://docs.google.com/document/d/1yrQrP9wkIHUaGRJEQ9TByWlShptCs_wAnWu9WWDoDPE/edit?usp=sharing)
 
 
 Some of the problems that will be encountered using this ML Workflow:
@@ -251,6 +250,12 @@ Some of the problems that will be encountered using this ML Workflow:
 - In order to improve the final result you might need to play with each step's parameter in the ML Workflow based on the data you have.
 
 To fix these problems, Spark came up with __Pipelines__. __How does Pipelines make things easier?__
+
+#### Cloudurable specialize in **AWS DevOps Automation for SMACK! Cassandra, Spark and Kafka**
+> We hope this tutorial on Spark Streaming and MLib is useful.
+> We also provide [Spark consulting](http://cloudurable.com/spark-aws-emr-consulting/index.html), [Casandra consulting](http://cloudurable.com/cassandra-aws-consulting/index.html) and [Kafka consulting](http://cloudurable.com/kafka-aws-consulting/index.html) to get you setup fast in AWS with CloudFormation and CloudWatch.
+> Support us by checking out our [Spark Training](http://cloudurable.com/spark-aws-emr-training/index.html), [Casandra training](http://cloudurable.com/cassandra-course/index.html) and [Kafka training](http://cloudurable.com/kafka-training/index.html).
+
 
 ####Pipelines
 
@@ -278,11 +283,10 @@ Only one problem left from the three mentioned above, the parameter tuning probl
 
 If we zoom into the green box under training (from above), this would be the Pipeline. This Pipeline consists of three parts Tokenizer, HashingTF, and LogisticRegression:
 
-![](http://1.bp.blogspot.com/-0tvUbewzqJM/VeAST7sjzoI/AAAAAAAAAT4/1CxPjEc7FSE/s640/Screen%2BShot%2B2015-08-28%2Bat%2B12.48.01%2BAM.png) 
+![](http://1.bp.blogspot.com/-0tvUbewzqJM/VeAST7sjzoI/AAAAAAAAAT4/1CxPjEc7FSE/s640/Screen%2BShot%2B2015-08-28%2Bat%2B12.48.01%2BAM.png)
+[Display](http://1.bp.blogspot.com/-0tvUbewzqJM/VeAST7sjzoI/AAAAAAAAAT4/1CxPjEc7FSE/s640/Screen%2BShot%2B2015-08-28%2Bat%2B12.48.01%2BAM.png) - [Edit](https://docs.google.com/document/d/1yrQrP9wkIHUaGRJEQ9TByWlShptCs_wAnWu9WWDoDPE/edit?usp=sharing)
 
-[Display] (http://1.bp.blogspot.com/-0tvUbewzqJM/VeAST7sjzoI/AAAAAAAAAT4/1CxPjEc7FSE/s640/Screen%2BShot%2B2015-08-28%2Bat%2B12.48.01%2BAM.png) - [Edit] (https://docs.google.com/document/d/1yrQrP9wkIHUaGRJEQ9TByWlShptCs_wAnWu9WWDoDPE/edit?usp=sharing)
-
-Tokenizer will take the text data from the DataFrame and break them into words, then HashingTF will take these words and transform them into vector feature a format that would be readable by `LogisticRegression`, and finally a model will be produced that can make predictions. 
+Tokenizer will take the text data from the DataFrame and break them into words, then HashingTF will take these words and transform them into vector feature a format that would be readable by `LogisticRegression`, and finally a model will be produced that can make predictions.
 
 
 ##References
@@ -294,3 +298,8 @@ Tokenizer will take the text data from the DataFrame and break them into words, 
 [3] https://databricks.com/blog/2014/12/08/pearson-uses-spark-streaming-for-next-generation-adaptive-learning-platform.html
 
 [4] https://www.pearson.com/about-us.html
+
+#### Cloudurable specialize in **AWS DevOps Automation for SMACK! Cassandra, Spark and Kafka**
+> We hope this tutorial on Spark Streaming and MLib is useful.
+> We also provide [Spark consulting](http://cloudurable.com/spark-aws-emr-consulting/index.html), [Casandra consulting](http://cloudurable.com/cassandra-aws-consulting/index.html) and [Kafka consulting](http://cloudurable.com/kafka-aws-consulting/index.html) to get you setup fast in AWS with CloudFormation and CloudWatch.
+> Support us by checking out our [Spark Training](http://cloudurable.com/spark-aws-emr-training/index.html), [Casandra training](http://cloudurable.com/cassandra-course/index.html) and [Kafka training](http://cloudurable.com/kafka-training/index.html).
