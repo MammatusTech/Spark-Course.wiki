@@ -1328,3 +1328,9 @@ We also demonstrated how to use *Spark and Spark SQL with Cassandra*.
 - [About Spark](https://databricks.com/spark/about)
 - [Mammatus Tech](http://www.mammatustech.com/)
 - [Mammatus Apache Spark Course](http://www.mammatustech.com/apache-spark-course-quick-start-real-time-data-analytics)
+
+#### Cloudurable specialize in **AWS DevOps Automation for SMACK! Cassandra, Spark and Kafka**
+> We hope this tutoiral on Spark and Cassandra helpful.
+> We also provide [Spark consulting](http://cloudurable.com/spark-aws-emr-consulting/index.html), [Casandra consulting](http://cloudurable.com/cassandra-aws-consulting/index.html) and [Kafka consulting](http://cloudurable.com/kafka-aws-consulting/index.html) to get you setup fast in AWS with CloudFormation and CloudWatch.
+> Support us by checking out our [Spark Training](http://cloudurable.com/spark-aws-emr-training/index.html), [Casandra training](http://cloudurable.com/cassandra-course/index.html) and [Kafka training](http://cloudurable.com/kafka-training/index.html).
+
