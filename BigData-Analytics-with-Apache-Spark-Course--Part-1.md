@@ -307,6 +307,11 @@ For the full lists with their descriptions, check out the following [Spark docum
 
 We introduced **Apache Spark**, a fast growing, open source cluster computing system. We showed some of the **Apache Spark** libraries and frameworks to enable advanced data analytics. We showed a glimpse of why **Apache Spark** is rapidly succeeding due to its power and and ease-of-use. We demonstrated **Apache Spark** to provide an in-memory, distributed computing environment and just how easy it is to use and grasp. 
 
+> We hope this web page on Spark  is helpful.
+> We also provide [Spark consulting](http://cloudurable.com/spark-aws-emr-consulting/index.html), [Casandra consulting](http://cloudurable.com/cassandra-aws-consulting/index.html) and [Kafka consulting](http://cloudurable.com/kafka-aws-consulting/index.html) to get you setup fast in AWS with CloudFormation and CloudWatch.
+> Support us by checking out our [Spark Training](http://cloudurable.com/spark-aws-emr-training/index.html), [Casandra training](http://cloudurable.com/cassandra-course/index.html) and [Kafka training](http://cloudurable.com/kafka-training/index.html).
+
+
 ##Reference 
 
 - http://spark.apache.org/docs/
